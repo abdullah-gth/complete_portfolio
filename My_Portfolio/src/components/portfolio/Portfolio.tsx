@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { useClickSound } from "@/hooks/useClickSound";
 import { API_BASE, getMediaUrl } from "@/lib/api";
+import { getAdaptiveCardWidth } from "@/lib/utils";
 
 const Portfolio = () => {
   const playClick = useClickSound();
@@ -21,6 +22,13 @@ const Portfolio = () => {
     };
     fetchPortfolio();
   }, []);
+  const projects = portfolioData?.projects || [];
+  const cardWidthClass = getAdaptiveCardWidth(projects.length, {
+    maxCols: 3,
+    gap: "7",
+    twoColBreakpoint: "md",
+  });
+
   return (
     <section id="portfolio" className="section-padding gradient-soft">
       <div className="max-w-7xl mx-auto">
@@ -36,11 +44,11 @@ const Portfolio = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {portfolioData?.projects?.map((p: any) => (
+        <div className="flex flex-wrap justify-center gap-7">
+          {projects.map((p: any) => (
             <article
               key={p.id}
-              className="group bg-background rounded-3xl overflow-hidden shadow-card border border-border hover:shadow-elegant hover:-translate-y-2 transition-spring"
+              className={`group flex flex-col bg-background rounded-3xl overflow-hidden shadow-card border border-border hover:shadow-elegant hover:-translate-y-2 transition-spring ${cardWidthClass}`}
             >
               <div className="aspect-video overflow-hidden bg-secondary">
                 <img
@@ -52,7 +60,7 @@ const Portfolio = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-spring"
                 />
               </div>
-              <div className="p-6 space-y-4 flex flex-col justify-between h-[calc(100%-56.25%)]">
+              <div className="p-6 space-y-4 flex flex-col justify-between flex-1">
                 <div>
                   <h3 className="text-xl font-bold mb-2">{p.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">{p.description}</p>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import * as Icons from "lucide-react";
 import { API_BASE } from "@/lib/api";
+import { getAdaptiveCardWidth } from "@/lib/utils";
 
 const Skills = () => {
   const [skillsData, setSkillsData] = useState<any>(null);
@@ -20,6 +21,13 @@ const Skills = () => {
     fetchSkills();
   }, []);
 
+  const categories = skillsData?.categories || [];
+  const cardWidthClass = getAdaptiveCardWidth(categories.length, {
+    maxCols: 4,
+    gap: "6",
+    twoColBreakpoint: "sm",
+  });
+
   return (
     <section id="skills" className="section-padding gradient-soft">
       <div className="max-w-7xl mx-auto">
@@ -35,8 +43,8 @@ const Skills = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillsData?.categories?.map((g: any) => {
+        <div className="flex flex-wrap justify-center gap-6">
+          {categories.map((g: any) => {
             const iconStr = g.icon_name || "Star";
             const iconName = iconStr.charAt(0).toUpperCase() + iconStr.slice(1);
             const Icon = (Icons as any)[iconName] || (Icons as any).Star;
@@ -44,7 +52,7 @@ const Skills = () => {
             return (
               <div
                 key={g.title}
-                className="group bg-background rounded-3xl p-7 shadow-card border border-border hover:shadow-elegant hover:-translate-y-2 transition-spring"
+                className={`group bg-background rounded-3xl p-7 shadow-card border border-border hover:shadow-elegant hover:-translate-y-2 transition-spring ${cardWidthClass}`}
               >
                 <div className="w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center text-primary-foreground mb-5 group-hover:scale-110 transition-spring">
                   <Icon size={26} />

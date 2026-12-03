@@ -70,7 +70,7 @@ const About = () => {
             {aboutData?.description_2 || "From sleek landing pages to full-scale web apps with secure authentication and APIs, I help businesses around the world ship products that look great and perform even better."}
           </p>
 
-          <div className="grid grid-cols-3 gap-4 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-4 pt-2">
             {aboutData?.stats?.map((s: any, idx: number) => {
               const iconStr = s.icon_name || "Star";
               const iconName = iconStr.charAt(0).toUpperCase() + iconStr.slice(1);

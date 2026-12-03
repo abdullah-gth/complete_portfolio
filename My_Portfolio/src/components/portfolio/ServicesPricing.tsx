@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { API_BASE } from "@/lib/api";
+import { getAdaptiveCardWidth } from "@/lib/utils";
 
 const ServicesPricing = () => {
   const [pricingData, setPricingData] = useState<any>(null);
@@ -22,6 +23,13 @@ const ServicesPricing = () => {
 
   if (!pricingData) return null;
 
+  const packages = pricingData.packages || [];
+  const cardWidthClass = getAdaptiveCardWidth(packages.length, {
+    maxCols: 4,
+    gap: "6",
+    twoColBreakpoint: "md",
+  });
+
   return (
     <section id="services" className="section-padding relative">
       {/* Background ambient light */}
@@ -40,11 +48,11 @@ const ServicesPricing = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pricingData.packages?.map((pkg: any) => (
+        <div className="flex flex-wrap justify-center gap-6">
+          {packages.map((pkg: any) => (
             <div
               key={pkg.id}
-              className={`relative flex flex-col p-6 rounded-3xl transition-all duration-500 bg-background border group ${
+              className={`relative flex flex-col p-6 rounded-3xl transition-all duration-500 bg-background border group ${cardWidthClass} ${
                 pkg.highlighted 
                   ? "border-primary shadow-[0_0_40px_rgba(var(--primary),0.15)] md:-translate-y-4 hover:-translate-y-6 hover:shadow-[0_0_60px_rgba(var(--primary),0.25)]" 
                   : "border-border shadow-card hover:shadow-2xl hover:border-primary/40 hover:-translate-y-3"
