@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { useClickSound } from "@/hooks/useClickSound";
-import { API_BASE } from "@/lib/api";
+import { API_BASE, getMediaUrl } from "@/lib/api";
 
 const Portfolio = () => {
   const playClick = useClickSound();
@@ -44,7 +44,7 @@ const Portfolio = () => {
             >
               <div className="aspect-video overflow-hidden bg-secondary">
                 <img
-                  src={p.image ? `${API_BASE.replace("/api", "")}${p.image}` : p.image_url}
+                  src={getMediaUrl(p.image) || p.image_url}
                   alt={p.title}
                   loading="lazy"
                   width={1024}

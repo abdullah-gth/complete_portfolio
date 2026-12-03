@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import * as Icons from "lucide-react";
 import { Download } from "lucide-react";
 import { useClickSound } from "@/hooks/useClickSound";
-import { API_BASE } from "@/lib/api";
+import { API_BASE, getMediaUrl } from "@/lib/api";
 import defaultProfileImg from "@/assets/abdullah.jpg";
 
 const About = () => {
@@ -46,7 +46,7 @@ const About = () => {
           <div className="absolute -inset-4 gradient-primary rounded-3xl blur-2xl opacity-15" />
           <div className="relative rounded-3xl overflow-hidden shadow-elegant aspect-[4/5] max-w-md mx-auto">
             <img
-              src={aboutData?.profile_image ? `${API_BASE.replace("/api", "")}${aboutData.profile_image}` : defaultProfileImg}
+              src={getMediaUrl(aboutData?.profile_image) || defaultProfileImg}
               alt={aboutData?.badge_text || "About Abdullah"}
               loading="lazy"
               width={800}

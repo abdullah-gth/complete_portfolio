@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Briefcase, Sparkles } from "lucide-react";
 import * as Icons from "lucide-react";
 import { useClickSound } from "@/hooks/useClickSound";
-import { API_BASE } from "@/lib/api";
+import { API_BASE, getMediaUrl } from "@/lib/api";
 import profileImg from "@/assets/abdullah.jpg";
 
 const scrollToSection = (href: string) => {
@@ -162,7 +162,7 @@ const Hero = () => {
             <div className="absolute -inset-6 gradient-primary rounded-full blur-2xl opacity-25" />
             <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-8 border-background shadow-elegant">
               <img
-                src={heroData?.profile_image || profileImg}
+                src={getMediaUrl(heroData?.profile_image) || profileImg}
                 alt="Abdullah - Full Stack Developer"
                 width={800}
                 height={800}
