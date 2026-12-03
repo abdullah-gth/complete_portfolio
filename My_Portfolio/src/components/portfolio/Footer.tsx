@@ -44,7 +44,7 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-foreground text-background py-14 px-6 md:px-12">
+    <footer className="bg-[#080808] text-foreground border-t border-border py-14 px-6 md:px-12">
       <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
         <div>
           <a
@@ -57,14 +57,14 @@ const Footer = () => {
           >
             <span className="gradient-text">{footerData?.name || "Abdullah"}</span>
           </a>
-          <p className="mt-4 text-background/70 leading-relaxed text-sm max-w-xs">
+          <p className="mt-4 text-muted-foreground leading-relaxed text-sm max-w-xs">
             {footerData?.description || "Full Stack Developer crafting modern, scalable web experiences for clients worldwide."}
           </p>
         </div>
 
         <div>
           <h4 className="font-semibold mb-4">Quick Links</h4>
-          <ul className="grid grid-cols-2 gap-2 text-sm text-background/70">
+          <ul className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
             {quickLinks.map((l: any, idx: number) => (
               <li key={idx}>
                 <a
@@ -74,7 +74,7 @@ const Footer = () => {
                     playClick();
                     scrollToSection(l.href);
                   }}
-                  className="hover:text-background transition-smooth"
+                  className="hover:text-foreground transition-smooth"
                 >
                   {l.label}
                 </a>
@@ -96,7 +96,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={link.name}
-                  className="p-3 rounded-full bg-background/10 hover:bg-background hover:text-foreground transition-spring"
+                  className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-spring"
                 >
                   <Icon size={18} />
                 </a>
@@ -106,7 +106,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-background/10 text-center text-sm text-background/60">
+      <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-border text-center text-sm text-muted-foreground">
         {footerData?.copyright_text || `© ${new Date().getFullYear()} Abdullah. All rights reserved.`}
       </div>
     </footer>

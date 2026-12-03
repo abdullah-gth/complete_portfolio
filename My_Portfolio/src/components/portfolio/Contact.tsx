@@ -211,7 +211,7 @@ const Contact = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 px-7 py-3.5 rounded-full gradient-primary text-white font-semibold disabled:opacity-70 disabled:cursor-not-allowed transition-all"
+              className="w-full flex items-center justify-center gap-2 px-7 py-3.5 rounded-full gradient-primary text-primary-foreground font-semibold disabled:opacity-70 disabled:cursor-not-allowed transition-all"
             >
               {isSubmitting ? (
                 <>

@@ -79,8 +79,8 @@ const ServicesPricing = () => {
                 <ul className="space-y-2.5 mb-6">
                   {pkg.feature_list?.map((feature: string, i: number) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <div className="mt-0.5 bg-primary/10 p-0.5 rounded-full group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-primary group-hover:text-white transition-colors duration-300" />
+                      <div className="mt-0.5 bg-primary/10 p-0.5 rounded-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
                       </div>
                       <span className="text-[13px] text-foreground/80 font-medium leading-tight">{feature}</span>
                     </li>
