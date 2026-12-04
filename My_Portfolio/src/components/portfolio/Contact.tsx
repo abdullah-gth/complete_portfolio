@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import { z } from "zod";
-import { Mail, Send, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, Mail, Send, CheckCircle2 } from "lucide-react";
 import { useClickSound } from "@/hooks/useClickSound";
 import { toast } from "sonner";
 import { API_BASE } from "@/lib/api";
+import { handleCardSpotlight } from "@/lib/utils";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is too short").max(80),
@@ -149,28 +150,36 @@ const Contact = () => {
               target="_blank"
               rel="noreferrer"
               onClick={playClick}
-              className="flex items-center gap-4 p-5 bg-background rounded-2xl shadow-card border border-border hover:shadow-elegant hover:-translate-y-1 transition-spring"
+              onMouseMove={handleCardSpotlight}
+              className="group spotlight-card flex items-center justify-between gap-4 p-5 bg-background rounded-2xl shadow-card border border-border hover:-translate-y-1.5"
             >
-              <div className="w-12 h-12 rounded-xl bg-green-500/10 text-green-600 flex items-center justify-center">
-                <i className="fa-brands fa-whatsapp text-3xl"></i>
+              <div className="relative z-10 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-green-500/10 text-green-500 flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-green-500/20">
+                  <i className="fa-brands fa-whatsapp text-3xl"></i>
+                </div>
+                <div>
+                  <div className="text-xs text-muted-foreground">Chat on</div>
+                  <div className="font-semibold group-hover:text-white transition-colors">WhatsApp</div>
+                </div>
               </div>
-              <div>
-                <div className="text-xs text-muted-foreground">Chat on</div>
-                <div className="font-semibold">WhatsApp</div>
-              </div>
+              <ArrowUpRight size={18} className="relative z-10 text-muted-foreground transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <a
               href={`mailto:${emailAddress}`}
-              className="flex items-center gap-4 p-5 bg-background rounded-2xl shadow-card border border-border hover:shadow-elegant hover:-translate-y-1 transition-spring"
+              onMouseMove={handleCardSpotlight}
+              className="group spotlight-card flex items-center justify-between gap-4 p-5 bg-background rounded-2xl shadow-card border border-border hover:-translate-y-1.5"
             >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-                <Mail size={22} />
+              <div className="relative z-10 flex items-center gap-4 min-w-0">
+                <div className="w-12 h-12 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20">
+                  <Mail size={22} />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xs text-muted-foreground">Email me at</div>
+                  <div className="font-semibold truncate group-hover:text-white transition-colors">{emailAddress}</div>
+                </div>
               </div>
-              <div>
-                <div className="text-xs text-muted-foreground">Email me at</div>
-                <div className="font-semibold">{emailAddress}</div>
-              </div>
+              <ArrowUpRight size={18} className="relative z-10 shrink-0 text-muted-foreground transition-all duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
           </div>
@@ -178,7 +187,7 @@ const Contact = () => {
           {}
           <form
             onSubmit={onSubmit}
-            className="md:col-span-3 bg-background rounded-3xl p-7 md:p-9 shadow-card border border-border space-y-5"
+            className="md:col-span-3 bg-background rounded-3xl p-7 md:p-9 shadow-card border border-border focus-within:border-white/25 transition-colors duration-300 space-y-5"
           >
 
             <input
@@ -186,7 +195,7 @@ const Contact = () => {
               placeholder="Your Name"
               value={data.name}
               onChange={(e) => setData({ ...data, name: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-secondary"
+              className="w-full px-4 py-3 rounded-xl input-vip"
             />
             {errors.name && <p className="text-red-500 text-xs">{errors.name}</p>}
 
@@ -195,7 +204,7 @@ const Contact = () => {
               placeholder="Email Address"
               value={data.email}
               onChange={(e) => setData({ ...data, email: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-secondary"
+              className="w-full px-4 py-3 rounded-xl input-vip"
             />
             {errors.email && <p className="text-red-500 text-xs">{errors.email}</p>}
 
@@ -204,14 +213,14 @@ const Contact = () => {
               placeholder="Project Details"
               value={data.message}
               onChange={(e) => setData({ ...data, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl bg-secondary resize-none"
+              className="w-full px-4 py-3 rounded-xl input-vip resize-none"
             />
             {errors.message && <p className="text-red-500 text-xs">{errors.message}</p>}
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 px-7 py-3.5 rounded-full gradient-primary text-primary-foreground font-semibold disabled:opacity-70 disabled:cursor-not-allowed transition-all"
+              className="group w-full flex items-center justify-center gap-2 px-7 py-3.5 rounded-full gradient-primary text-primary-foreground font-semibold btn-shine hover:shadow-[0_0_32px_rgba(255,255,255,0.28)] hover:-translate-y-0.5 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-300"
             >
               {isSubmitting ? (
                 <>
@@ -220,7 +229,7 @@ const Contact = () => {
                 </>
               ) : (
                 <>
-                  <Send size={18} />
+                  <Send size={18} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
                   Send Message
                 </>
               )}

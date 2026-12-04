@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { ExternalLink, Github } from "lucide-react";
 import { useClickSound } from "@/hooks/useClickSound";
 import { API_BASE, getMediaUrl } from "@/lib/api";
-import { getAdaptiveCardWidth } from "@/lib/utils";
+import { getAdaptiveCardWidth, handleCardSpotlight } from "@/lib/utils";
 
 const Portfolio = () => {
   const playClick = useClickSound();
@@ -48,27 +48,29 @@ const Portfolio = () => {
           {projects.map((p: any) => (
             <article
               key={p.id}
-              className={`group flex flex-col bg-background rounded-3xl overflow-hidden shadow-card border border-border hover:shadow-elegant hover:-translate-y-2 transition-spring ${cardWidthClass}`}
+              onMouseMove={handleCardSpotlight}
+              className={`group spotlight-card flex flex-col bg-background rounded-3xl overflow-hidden shadow-card border border-border hover:-translate-y-2 ${cardWidthClass}`}
             >
-              <div className="aspect-video overflow-hidden bg-secondary">
+              <div className="relative aspect-video overflow-hidden bg-secondary">
                 <img
                   src={getMediaUrl(p.image) || p.image_url}
                   alt={p.title}
                   loading="lazy"
                   width={1024}
                   height={768}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-spring"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none" />
               </div>
-              <div className="p-6 space-y-4 flex flex-col justify-between flex-1">
+              <div className="relative z-10 p-6 space-y-4 flex flex-col justify-between flex-1">
                 <div>
-                  <h3 className="text-xl font-bold mb-2">{p.title}</h3>
+                  <h3 className="text-xl font-bold mb-2 transition-colors duration-300 group-hover:text-white">{p.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-4 line-clamp-3">{p.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {p.stack?.map((t: string) => (
                       <span
                         key={t}
-                        className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium"
+                        className="px-2.5 py-1 rounded-full bg-primary/10 border border-white/[0.06] text-primary text-xs font-medium transition-all duration-200 hover:bg-primary/20 hover:border-white/25"
                       >
                         {t}
                       </span>
@@ -81,7 +83,7 @@ const Portfolio = () => {
                       href={p.live_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full gradient-primary text-primary-foreground text-sm font-semibold hover:shadow-glow transition-spring"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full gradient-primary text-primary-foreground text-sm font-semibold btn-shine hover:shadow-[0_6px_24px_rgba(255,255,255,0.22)] hover:-translate-y-0.5 transition-all duration-300"
                     >
                       <ExternalLink size={15} /> Live Demo
                     </a>
@@ -91,7 +93,7 @@ const Portfolio = () => {
                       href={p.github_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold hover:bg-secondary/80 transition-spring"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-secondary border border-white/[0.08] text-secondary-foreground text-sm font-semibold hover:bg-white/[0.1] hover:border-white/30 hover:-translate-y-0.5 transition-all duration-300"
                     >
                       <Github size={15} /> Code
                     </a>

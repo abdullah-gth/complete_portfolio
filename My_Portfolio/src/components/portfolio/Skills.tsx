@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import * as Icons from "lucide-react";
 import { API_BASE } from "@/lib/api";
-import { getAdaptiveCardWidth } from "@/lib/utils";
+import { getAdaptiveCardWidth, handleCardSpotlight } from "@/lib/utils";
 
 const Skills = () => {
   const [skillsData, setSkillsData] = useState<any>(null);
@@ -52,17 +52,18 @@ const Skills = () => {
             return (
               <div
                 key={g.title}
-                className={`group bg-background rounded-3xl p-7 shadow-card border border-border hover:shadow-elegant hover:-translate-y-2 transition-spring ${cardWidthClass}`}
+                onMouseMove={handleCardSpotlight}
+                className={`group spotlight-card bg-background rounded-3xl p-7 shadow-card border border-border hover:-translate-y-2 ${cardWidthClass}`}
               >
-                <div className="w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center text-primary-foreground mb-5 group-hover:scale-110 transition-spring">
+                <div className="relative z-10 w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center text-primary-foreground mb-5 shadow-md transition-all duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-[0_0_24px_rgba(255,255,255,0.22)]">
                   <Icon size={26} />
                 </div>
-                <h3 className="text-xl font-bold mb-4">{g.title}</h3>
-                <div className="flex flex-wrap gap-2">
+                <h3 className="relative z-10 text-xl font-bold mb-4 transition-colors duration-300 group-hover:text-white">{g.title}</h3>
+                <div className="relative z-10 flex flex-wrap gap-2">
                   {g.skills?.map((s: string) => (
                     <span
                       key={s}
-                      className="px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-medium"
+                      className="px-3 py-1.5 rounded-full bg-secondary border border-transparent text-secondary-foreground text-xs font-medium transition-all duration-200 hover:bg-white/[0.12] hover:text-white hover:border-white/20 hover:-translate-y-0.5 cursor-default"
                     >
                       {s}
                     </span>

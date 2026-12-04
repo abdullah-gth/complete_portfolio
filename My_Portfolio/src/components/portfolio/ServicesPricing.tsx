@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { API_BASE } from "@/lib/api";
-import { getAdaptiveCardWidth } from "@/lib/utils";
+import { getAdaptiveCardWidth, handleCardSpotlight } from "@/lib/utils";
 
 const ServicesPricing = () => {
   const [pricingData, setPricingData] = useState<any>(null);
@@ -52,10 +52,11 @@ const ServicesPricing = () => {
           {packages.map((pkg: any) => (
             <div
               key={pkg.id}
-              className={`relative flex flex-col p-6 rounded-3xl transition-all duration-500 bg-background border group ${cardWidthClass} ${
+              onMouseMove={handleCardSpotlight}
+              className={`spotlight-card relative flex flex-col p-6 rounded-3xl bg-background border group ${cardWidthClass} ${
                 pkg.highlighted 
-                  ? "border-primary shadow-[0_0_40px_rgba(var(--primary),0.15)] md:-translate-y-4 hover:-translate-y-6 hover:shadow-[0_0_60px_rgba(var(--primary),0.25)]" 
-                  : "border-border shadow-card hover:shadow-2xl hover:border-primary/40 hover:-translate-y-3"
+                  ? "border-primary/70 shadow-[0_0_40px_rgba(255,255,255,0.08)] md:-translate-y-4 hover:-translate-y-6 hover:shadow-[0_0_60px_rgba(255,255,255,0.16)]" 
+                  : "border-border shadow-card hover:-translate-y-2.5"
               }`}
             >
               {/* Subtle gradient background on hover */}
@@ -102,10 +103,10 @@ const ServicesPricing = () => {
                   e.preventDefault();
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className={`w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-center transition-all duration-300 relative z-10 ${
+                className={`w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-center btn-shine transition-all duration-300 relative z-10 ${
                   pkg.highlighted
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-1"
-                    : "bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-lg hover:shadow-primary/20 hover:-translate-y-1"
+                    ? "bg-primary text-primary-foreground hover:bg-primary/95 hover:shadow-[0_8px_28px_rgba(255,255,255,0.24)] hover:-translate-y-0.5"
+                    : "bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground hover:shadow-[0_8px_24px_rgba(255,255,255,0.18)] hover:-translate-y-0.5"
                 }`}
               >
                 {pkg.cta_text || "Start a Project"}

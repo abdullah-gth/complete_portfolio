@@ -83,9 +83,9 @@ const cleanNumber = (whatsappNumber || "").replace(/\D/g, "");
             playClick();
           }}
           aria-label="Scroll to top"
-          className="fixed bottom-24 right-6 z-40 w-12 h-12 rounded-full gradient-primary text-primary-foreground flex items-center justify-center shadow-md hover:shadow-glow hover:-translate-y-1 transition-spring animate-fade-in"
+          className="group fixed bottom-24 right-6 z-40 w-12 h-12 rounded-full gradient-primary text-primary-foreground flex items-center justify-center btn-shine shadow-md hover:shadow-[0_0_28px_rgba(255,255,255,0.3)] hover:-translate-y-1.5 hover:scale-110 active:scale-95 transition-all duration-300 animate-fade-in"
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={20} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
         </button>
       )}
     </>

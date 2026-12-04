@@ -3,6 +3,7 @@ import * as Icons from "lucide-react";
 import { Download } from "lucide-react";
 import { useClickSound } from "@/hooks/useClickSound";
 import { API_BASE, getMediaUrl } from "@/lib/api";
+import { handleCardSpotlight } from "@/lib/utils";
 import defaultProfileImg from "@/assets/abdullah.jpg";
 
 const About = () => {
@@ -42,16 +43,16 @@ const About = () => {
   return (
     <section id="about" className="section-padding">
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
-        <div className="relative">
-          <div className="absolute -inset-4 gradient-primary rounded-3xl blur-2xl opacity-15" />
-          <div className="relative rounded-3xl overflow-hidden shadow-elegant aspect-[4/5] max-w-md mx-auto">
+        <div className="relative group">
+          <div className="absolute -inset-4 gradient-primary rounded-3xl blur-2xl opacity-15 group-hover:opacity-25 transition-opacity duration-700" />
+          <div className="relative rounded-3xl overflow-hidden shadow-elegant aspect-[4/5] max-w-md mx-auto ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-500">
             <img
               src={getMediaUrl(aboutData?.profile_image) || defaultProfileImg}
               alt={aboutData?.badge_text || "About Abdullah"}
               loading="lazy"
               width={800}
               height={1000}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
           </div>
         </div>
@@ -78,10 +79,11 @@ const About = () => {
               return (
                 <div
                   key={idx}
-                  className="bg-background rounded-2xl p-4 shadow-card border border-border text-center hover:-translate-y-1 transition-spring"
+                  onMouseMove={handleCardSpotlight}
+                  className="group spotlight-card bg-background rounded-2xl p-4 shadow-card border border-border text-center hover:-translate-y-1.5"
                 >
-                  <Icon className="mx-auto mb-2 text-primary" size={22} />
-                  <div className="text-xl font-bold">{s.value || ""}</div>
+                  <Icon className="mx-auto mb-2 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5" size={22} />
+                  <div className="text-xl font-bold transition-colors duration-300 group-hover:text-white">{s.value || ""}</div>
                   <div className="text-xs text-muted-foreground">{s.label || ""}</div>
                 </div>
               );
@@ -94,9 +96,9 @@ const About = () => {
               target="_blank"
               rel="noreferrer"
               onClick={playClick}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full gradient-primary text-primary-foreground font-semibold shadow-md hover:shadow-glow hover:-translate-y-0.5 transition-spring mt-2"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-full gradient-primary text-primary-foreground font-semibold btn-shine shadow-md hover:shadow-[0_0_28px_rgba(255,255,255,0.28)] hover:-translate-y-1 hover:scale-[1.02] transition-all duration-300 mt-2"
             >
-              <Download size={18} />
+              <Download size={18} className="transition-transform duration-300 group-hover:translate-y-0.5" />
               Download CV
             </a>
           )}

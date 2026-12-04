@@ -1,3 +1,4 @@
+import type React from "react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -32,4 +33,14 @@ export function getAdaptiveCardWidth(
     return `w-full ${twoCol} lg:w-[calc((100%-3rem)/3)]`;
   }
   return `w-full ${twoCol} lg:w-[calc((100%-4.5rem)/4)]`;
+}
+
+/**
+ * Updates --mouse-x / --mouse-y CSS variables on a card for cursor-following spotlight effects.
+ */
+export function handleCardSpotlight(e: React.MouseEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+  el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
 }

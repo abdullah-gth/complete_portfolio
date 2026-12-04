@@ -53,9 +53,10 @@ const Footer = () => {
               e.preventDefault();
               scrollToSection("#home");
             }}
-            className="text-2xl font-bold font-[Poppins]"
+            className="group inline-flex items-center gap-2 text-2xl font-bold font-[Poppins] transition-transform duration-300 hover:-translate-y-0.5"
           >
-            <span className="gradient-text">{footerData?.name || "Abdullah"}</span>
+            <span className="gradient-text group-hover:brightness-125 transition-all duration-300">{footerData?.name || "Abdullah"}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-white/70 transition-all duration-300 group-hover:bg-white group-hover:scale-150 group-hover:shadow-[0_0_10px_rgba(255,255,255,0.9)]" />
           </a>
           <p className="mt-4 text-muted-foreground leading-relaxed text-sm max-w-xs">
             {footerData?.description || "Full Stack Developer crafting modern, scalable web experiences for clients worldwide."}
@@ -74,7 +75,7 @@ const Footer = () => {
                     playClick();
                     scrollToSection(l.href);
                   }}
-                  className="hover:text-foreground transition-smooth"
+                  className="link-underline hover:text-foreground hover:translate-x-1 transition-all duration-200"
                 >
                   {l.label}
                 </a>
@@ -96,9 +97,9 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={link.name}
-                  className="p-3 rounded-full bg-secondary hover:bg-primary hover:text-primary-foreground transition-spring"
+                  className="group p-3 rounded-full bg-white/[0.04] border border-white/10 text-muted-foreground hover:text-primary-foreground hover:bg-primary hover:border-primary hover:-translate-y-1.5 hover:scale-110 hover:shadow-[0_8px_24px_rgba(255,255,255,0.22)] transition-all duration-300"
                 >
-                  <Icon size={18} />
+                  <Icon size={18} className="transition-transform duration-300 group-hover:scale-110" />
                 </a>
               );
             })}
