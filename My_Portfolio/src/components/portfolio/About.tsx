@@ -10,6 +10,7 @@ const About = () => {
   const playClick = useClickSound();
   const [cvUrl, setCvUrl] = useState<string | null>(null);
   const [aboutData, setAboutData] = useState<any>(null);
+  const [aboutLoaded, setAboutLoaded] = useState(false);
 
   useEffect(() => {
     const fetchConfig = async () => {
@@ -33,6 +34,8 @@ const About = () => {
         }
       } catch (error) {
         console.error("About fetch error:", error);
+      } finally {
+        setAboutLoaded(true);
       }
     };
     
@@ -45,15 +48,19 @@ const About = () => {
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
         <div className="relative group">
           <div className="absolute -inset-4 gradient-primary rounded-3xl blur-2xl opacity-15 group-hover:opacity-25 transition-opacity duration-700" />
-          <div className="relative rounded-3xl overflow-hidden shadow-elegant aspect-[4/5] max-w-md mx-auto ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-500">
-            <img
-              src={getMediaUrl(aboutData?.profile_image) || defaultProfileImg}
-              alt={aboutData?.badge_text || "About Abdullah"}
-              loading="lazy"
-              width={800}
-              height={1000}
-              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
+          <div className="relative rounded-3xl overflow-hidden shadow-elegant aspect-[4/5] max-w-md mx-auto ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-500 bg-secondary/60">
+            {!aboutLoaded ? (
+              <div className="w-full h-full bg-white/[0.06] animate-pulse" />
+            ) : (
+              <img
+                src={getMediaUrl(aboutData?.profile_image) || defaultProfileImg}
+                alt={aboutData?.badge_text || "About Abdullah"}
+                loading="lazy"
+                width={800}
+                height={1000}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              />
+            )}
           </div>
         </div>
 

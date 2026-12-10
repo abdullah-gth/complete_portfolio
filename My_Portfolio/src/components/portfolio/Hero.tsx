@@ -29,6 +29,7 @@ const phrases = [
 
 const Hero = () => {
   const [heroData, setHeroData] = useState<any>(null);
+  const [heroLoaded, setHeroLoaded] = useState(false);
   const [dynamicPhrases, setDynamicPhrases] = useState<string[]>(phrases);
   
   const [text, setText] = useState("");
@@ -87,6 +88,8 @@ const Hero = () => {
         }
       } catch (error) {
         console.error("Failed to fetch hero data:", error);
+      } finally {
+        setHeroLoaded(true);
       }
     };
     fetchData();
@@ -235,14 +238,18 @@ const Hero = () => {
             >
               <div className="absolute inset-0 rounded-full conic-halo opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <div className="relative rounded-full p-2 bg-background">
-                <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden ring-1 ring-white/15 group-hover:ring-white/35 transition-all duration-500">
-                  <img
-                    src={getMediaUrl(heroData?.profile_image) || profileImg}
-                    alt="Abdullah - Full Stack Developer"
-                    width={800}
-                    height={800}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                  />
+                <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden ring-1 ring-white/15 group-hover:ring-white/35 transition-all duration-500 bg-secondary/60">
+                  {!heroLoaded ? (
+                    <div className="w-full h-full bg-white/[0.06] animate-pulse" />
+                  ) : (
+                    <img
+                      src={getMediaUrl(heroData?.profile_image) || profileImg}
+                      alt="Abdullah - Full Stack Developer"
+                      width={800}
+                      height={800}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    />
+                  )}
                   {/* Specular light reflection on hover */}
                   <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
